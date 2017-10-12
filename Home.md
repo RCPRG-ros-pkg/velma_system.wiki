@@ -28,10 +28,45 @@ Subsystems that communicate with hardware are exchangeable with one subsystem th
 ## Behaviors
 Each subsystem realizes one or multiple behaviors. The behavior switching is governed by a Finite State Machine (FSM), so that one behavior can be executed in one or multiple states.
 
+### velma_core_ve_body
 FSM of velma_core_ve_body subsystem:
 
 [[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/doc/velma_core_ve_body_fsm.png|alt=FSM of velma_core_ve_body subsystem]]
 
+The conditions are:
+* &#963;_0 = recvStatus and ((not rLwrOk) or (not lLwrOk) or (not rLwrInCmdState) or (not lLwrInCmdState) or (not tMotorOk) or (not hpMotorOk) or (not htMotorOk))
+* &#963;_1 = recvStatus and rLwrOk and lLwrOk and rLwrInCmdState and lLwrInCmdState and tMotorOk and hpMotorOk and htMotorOk
+* &#963;_2 = (not recvStatus)
+* &#963;_3 = TRUE
+* &#963;_4 = (not recvCommand) or (not rLwrCmdOk) or (not lLwrCmdOk) or (not tCmdOk) or (not cmdExitSafeState) or (not safeIterationsPassed500)
+* &#963;_5 = recvCommand and rLwrCmdOk and lLwrCmdOk and tCmdOk and cmdExitSafeState and safeIterationsPassed500
+* &#963;_6 = recvStatus and ((not rLwrOk) or (not lLwrOk) or (not rLwrInCmdState) or (not lLwrInCmdState) or (not tMotorOk) or (not hpMotorOk) or (not htMotorOk))
+* &#963;_7 = recvStatus and rLwrOk and lLwrOk and rLwrInCmdState and lLwrInCmdState and tMotorOk and hpMotorOk and htMotorOk
+* &#963;_8 = (not recvStatus)
+* &#963;_9 = recvCommand and rLwrCmdOk and lLwrCmdOk and tCmdOk
+* &#963;_10 = (not recvCommand) or (not rLwrCmdOk) or (not lLwrCmdOk) or (not tCmdOk)
+* &#963;_11 = recvStatus
+
+### velma_core_cs
+
 FSM of velma_core_cs subsystem:
 
 [[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/doc/velma_core_cs_fsm.png|alt=FSM of velma_core_cs subsystem]]
+
+The conditions are:
+* &#963;_0 = veBodyStatusValid and (not veBodyInSafeState)
+* &#963;_1 = IN_ERROR
+* &#963;_2 = (not IN_ERROR) and recvOneCmd and recvCartImpCmd
+* &#963;_3 = (not IN_ERROR) and recvOneCmd and recvJntImpCmd
+* &#963;_4 = (not IN_ERROR) and recvOneCmd and recvSafeColCmd
+* &#963;_5 = IN_ERROR
+* &#963;_6 = (not IN_ERROR) and recvOneCmd and recvCartImpCmd
+* &#963;_7 = (not IN_ERROR) and recvOneCmd and recvJntImpCmd
+* &#963;_8 = IN_ERROR
+* &#963;_9 = (not IN_ERROR) and (not recvOneCmd)
+* &#963;_10 = (not IN_ERROR) and recvOneCmd and recvJntImpCmd
+* &#963;_11 = (not IN_ERROR) and recvOneCmd and recvSafeColCmd
+* &#963;_12 = IN_ERROR
+* &#963;_13 = (not IN_ERROR) and (not recvOneCmd)
+* &#963;_14 = (not IN_ERROR) and recvOneCmd and recvCartImpCmd
+* &#963;_15 = (not IN_ERROR) and recvOneCmd and recvSafeColCmd
