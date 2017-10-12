@@ -16,11 +16,11 @@ The control system consists of four abstraction levels. Each level contains at l
 
 The structure of the simulated system is:
 
-[[https://github.com/RCPRG-ros-pkg/velma_system/blob/gh-pages/system.dot.png|alt=simulated system]]
+[[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/system.dot.png|alt=simulated system]]
 
 The structure of the real-hardware system is similar:
 
-[[https://github.com/RCPRG-ros-pkg/velma_system/blob/gh-pages/system_hw.dot.png|alt=real-hardware system]]
+[[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/system_hw.dot.png|alt=real-hardware system]]
 
 The only difference between them is in the lowest level of abstraction.
 Subsystems that communicate with hardware are exchangeable with one subsystem that simulates the whole robot.
