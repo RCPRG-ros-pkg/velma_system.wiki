@@ -53,8 +53,10 @@ FSM of velma_core_cs subsystem:
 
 [[images/velma_core_cs_fsm.png|alt=FSM of velma_core_cs subsystem]]
 
+$$\sigma_{1}$$
+
 The conditions are:
-* &#963;_0 = veBodyStatusValid and (not veBodyInSafeState)
+* [[images/velma_core_cs_ cart_imp_idle_init.png|alt=todo]]
 * &#963;_1 = IN_ERROR
 * &#963;_2 = (not IN_ERROR) and recvOneCmd and recvCartImpCmd
 * &#963;_3 = (not IN_ERROR) and recvOneCmd and recvJntImpCmd
