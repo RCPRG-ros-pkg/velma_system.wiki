@@ -16,11 +16,11 @@ The control system consists of four abstraction levels. Each level contains at l
 
 The structure of the simulated system is:
 
-[[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/doc/system.dot.png|alt=simulated system]]
+[[https://github.com/RCPRG-ros-pkg/velma_docs/blob/master/img/system.dot.png|alt=simulated system]]
 
 The structure of the real-hardware system is similar:
 
-[[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/doc/system_hw.dot.png|alt=real-hardware system]]
+[[https://github.com/RCPRG-ros-pkg/velma_docs/blob/master/img/system_hw.dot.png|alt=real-hardware system]]
 
 The only difference between them is in the lowest level of abstraction.
 Subsystems that communicate with hardware are exchangeable with one subsystem that simulates the whole robot.
@@ -31,7 +31,7 @@ Each subsystem realizes one or multiple behaviors. The behavior switching is gov
 ### velma_core_ve_body
 FSM of velma_core_ve_body subsystem:
 
-[[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/doc/velma_core_ve_body_fsm.png|alt=FSM of velma_core_ve_body subsystem]]
+[[https://github.com/RCPRG-ros-pkg/velma_docs/blob/master/img/velma_core_ve_body_fsm.png|alt=FSM of velma_core_ve_body subsystem]]
 
 The conditions are:
 * &#963;_0 = recvStatus and ((not rLwrOk) or (not lLwrOk) or (not rLwrInCmdState) or (not lLwrInCmdState) or (not tMotorOk) or (not hpMotorOk) or (not htMotorOk))
@@ -51,7 +51,7 @@ The conditions are:
 
 FSM of velma_core_cs subsystem:
 
-[[https://github.com/RCPRG-ros-pkg/velma_system/blob/master/doc/velma_core_cs_fsm.png|alt=FSM of velma_core_cs subsystem]]
+[[https://github.com/RCPRG-ros-pkg/velma_docs/blob/master/img/velma_core_cs_fsm.png|alt=FSM of velma_core_cs subsystem]]
 
 The conditions are:
 * &#963;_0 = veBodyStatusValid and (not veBodyInSafeState)
